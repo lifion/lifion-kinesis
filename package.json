@@ -98,7 +98,7 @@
     "pinst": "^3.0.0",
     "prettier": "^3.8.3",
     "semver": "^7.3.5",
-    "vitest": "^4.1.8"
+    "vitest": "^5.1.2"
   },
   "watch": {
     "build-docs": {
