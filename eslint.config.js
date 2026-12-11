@@ -155,16 +155,13 @@ export default defineConfig([
       'unicorn/no-useless-else': 'off',
       'unicorn/no-useless-recursion': 'off',
       'unicorn/prefer-await': 'off',
-      'unicorn/prefer-default-parameters': 'off',
       'unicorn/prefer-early-return': 'off',
       'unicorn/prefer-else-if': 'off',
       'unicorn/prefer-hoisting-branch-code': 'off',
       'unicorn/prefer-object-iterable-methods': 'off',
       'unicorn/prefer-private-class-fields': 'off',
-      'unicorn/prefer-simple-condition-first': 'off',
       'unicorn/prefer-single-object-destructuring': 'off',
       'unicorn/prefer-split-limit': 'off',
-      'unicorn/prefer-ternary': 'off',
       'unicorn/require-array-sort-compare': 'off',
       'unicorn/single-line-block-comment-style': 'off'
     }
