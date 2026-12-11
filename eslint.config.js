@@ -98,6 +98,7 @@ export default defineConfig([
       'sort-destructure-keys/sort-destructure-keys': 'error',
       'sort-keys-fix/sort-keys-fix': ['error', 'asc', { natural: true }],
       'unicorn/catch-error-name': ['error', { name: 'err' }],
+      'unicorn/default-export-style': ['error', { classes: 'separate' }],
       'unicorn/filename-case': [
         'error',
         { case: 'kebabCase', ignore: ['^README\\.md$', '^\\d+_\\d+\\.json$', '^__mocks__$'] }
@@ -137,8 +138,6 @@ export default defineConfig([
     name: 'lifion-kinesis/unicorn-rules-pending-adoption',
     rules: {
       'unicorn/consistent-boolean-name': 'off',
-      'unicorn/consistent-class-member-order': 'off',
-      'unicorn/default-export-style': 'off',
       'unicorn/max-nested-calls': 'off',
       'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
       'unicorn/no-computed-property-existence-check': 'off',
@@ -146,15 +145,12 @@ export default defineConfig([
       'unicorn/no-error-property-assignment': 'off',
       'unicorn/no-nonstandard-builtin-properties': 'off',
       'unicorn/no-return-array-push': 'off',
-      'unicorn/no-this-outside-of-class': 'off',
-      'unicorn/no-top-level-assignment-in-function': 'off',
       'unicorn/no-unnecessary-parameters': 'off',
       'unicorn/no-unused-builtin-method-return': 'off',
       'unicorn/no-useless-recursion': 'off',
       'unicorn/prefer-else-if': 'off',
       'unicorn/prefer-hoisting-branch-code': 'off',
       'unicorn/prefer-object-iterable-methods': 'off',
-      'unicorn/prefer-private-class-fields': 'off',
       'unicorn/require-array-sort-compare': 'off'
     }
   },
@@ -184,6 +180,11 @@ export default defineConfig([
   {
     files: ['eslint.config.js'],
     rules: { 'no-secrets/no-secrets': 'off' }
+  },
+
+  {
+    files: ['lib/fan-out-consumer.js', 'lib/records.js'],
+    rules: { 'unicorn/prefer-private-class-fields': 'off' }
   },
 
   {
