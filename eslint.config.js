@@ -98,6 +98,7 @@ export default defineConfig([
       'sort-destructure-keys/sort-destructure-keys': 'error',
       'sort-keys-fix/sort-keys-fix': ['error', 'asc', { natural: true }],
       'unicorn/catch-error-name': ['error', { name: 'err' }],
+      'unicorn/consistent-boolean-name': ['error', { prefixes: { use: true, uses: true } }],
       'unicorn/default-export-style': ['error', { classes: 'separate' }],
       'unicorn/filename-case': [
         'error',
@@ -108,7 +109,9 @@ export default defineConfig([
       'unicorn/no-array-callback-reference': 'off',
       'unicorn/no-array-reduce': 'off',
       'unicorn/no-array-sort': 'off',
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
       'unicorn/no-await-expression-member': 'off',
+      'unicorn/no-computed-property-existence-check': 'off',
       'unicorn/no-for-each': 'off',
       'unicorn/no-for-loop': 'off',
       'unicorn/no-negated-condition': 'off',
@@ -122,7 +125,8 @@ export default defineConfig([
       'unicorn/prefer-object-from-entries': 'off',
       'unicorn/prefer-spread': 'off',
       'unicorn/prefer-string-raw': 'off',
-      'unicorn/prefer-string-replace-all': 'off'
+      'unicorn/prefer-string-replace-all': 'off',
+      'unicorn/require-array-sort-compare': 'off'
     },
     settings: {
       jsdoc: {
@@ -130,19 +134,6 @@ export default defineConfig([
         preferredTypes: { object: 'Object', 'object.<>': 'Object' },
         tagNamePreference: { return: 'returns' }
       }
-    }
-  },
-
-  {
-    files: ['**/*.js'],
-    name: 'lifion-kinesis/unicorn-rules-pending-adoption',
-    rules: {
-      'unicorn/consistent-boolean-name': 'off',
-      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
-      'unicorn/no-computed-property-existence-check': 'off',
-      'unicorn/no-error-property-assignment': 'off',
-      'unicorn/no-nonstandard-builtin-properties': 'off',
-      'unicorn/require-array-sort-compare': 'off'
     }
   },
 
@@ -176,6 +167,14 @@ export default defineConfig([
   {
     files: ['lib/fan-out-consumer.js', 'lib/records.js'],
     rules: { 'unicorn/prefer-private-class-fields': 'off' }
+  },
+
+  {
+    files: ['lib/utils.js', 'lib/utils.test.js'],
+    rules: {
+      'unicorn/no-error-property-assignment': 'off',
+      'unicorn/no-nonstandard-builtin-properties': 'off'
+    }
   },
 
   {

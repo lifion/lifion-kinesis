@@ -109,13 +109,13 @@ async function streamSubscription({ body, clientRes, codec, debug = () => {}, ki
 
   clientRes.writeHead(200, { 'content-type': EVENT_STREAM_CONTENT_TYPE });
 
-  let open = true;
+  let isOpen = true;
   clientRes.on('close', () => {
-    open = false;
+    isOpen = false;
   });
 
   let iterator = ShardIterator;
-  while (open && iterator) {
+  while (isOpen && iterator) {
     const { NextShardIterator, Records } = await kinesis.getRecords({
       Limit: 1000,
       ShardIterator: iterator
