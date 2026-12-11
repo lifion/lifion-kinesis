@@ -39,11 +39,15 @@ export async function startFanOutProxy({
       const target = clientReq.headers['x-amz-target'];
       debug(clientReq.method, clientReq.url, target || '(no target)');
       if (target === SUBSCRIBE_TARGET) {
-        streamSubscription({ body, clientRes, codec, debug, kinesis }).catch((err) => {
-          debug('subscribe error:', err && err.message);
-          if (!clientRes.headersSent) clientRes.writeHead(500);
-          clientRes.end();
-        });
+        (async () => {
+          try {
+            await streamSubscription({ body, clientRes, codec, debug, kinesis });
+          } catch (err) {
+            debug('subscribe error:', err && err.message);
+            if (!clientRes.headersSent) clientRes.writeHead(500);
+            clientRes.end();
+          }
+        })();
       } else {
         forward({ body, clientReq, clientRes, upstream });
       }
