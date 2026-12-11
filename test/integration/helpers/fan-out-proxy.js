@@ -82,7 +82,7 @@ function forward({ body, clientReq, clientRes, upstream }) {
 async function streamSubscription({ body, clientRes, codec, debug = () => {}, kinesis }) {
   const { ConsumerARN, ShardId, StartingPosition = {} } = JSON.parse(body.toString('utf8'));
   // The stream name is embedded in the consumer ARN: .../stream/<name>/consumer/<n>:<ts>
-  const streamName = ConsumerARN.split(':stream/')[1].split('/consumer/')[0];
+  const streamName = ConsumerARN.split(':stream/', 2)[1].split('/consumer/', 1)[0];
   debug('subscribe', { ShardId, StartingPosition, streamName });
 
   const iteratorType =

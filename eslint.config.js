@@ -144,26 +144,19 @@ export default defineConfig([
       'unicorn/no-computed-property-existence-check': 'off',
       'unicorn/no-declarations-before-early-exit': 'off',
       'unicorn/no-error-property-assignment': 'off',
-      'unicorn/no-negated-array-predicate': 'off',
       'unicorn/no-nonstandard-builtin-properties': 'off',
       'unicorn/no-return-array-push': 'off',
-      'unicorn/no-subtraction-comparison': 'off',
       'unicorn/no-this-outside-of-class': 'off',
       'unicorn/no-top-level-assignment-in-function': 'off',
       'unicorn/no-unnecessary-parameters': 'off',
       'unicorn/no-unused-builtin-method-return': 'off',
-      'unicorn/no-useless-else': 'off',
       'unicorn/no-useless-recursion': 'off',
       'unicorn/prefer-await': 'off',
-      'unicorn/prefer-early-return': 'off',
       'unicorn/prefer-else-if': 'off',
       'unicorn/prefer-hoisting-branch-code': 'off',
       'unicorn/prefer-object-iterable-methods': 'off',
       'unicorn/prefer-private-class-fields': 'off',
-      'unicorn/prefer-single-object-destructuring': 'off',
-      'unicorn/prefer-split-limit': 'off',
-      'unicorn/require-array-sort-compare': 'off',
-      'unicorn/single-line-block-comment-style': 'off'
+      'unicorn/require-array-sort-compare': 'off'
     }
   },
 

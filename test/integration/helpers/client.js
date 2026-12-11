@@ -63,10 +63,12 @@ export function collectRecords(client, isDone, timeoutMs = 60_000) {
 
     function onData(message) {
       for (const record of message.records) records.push(record);
-      if (isDone(records)) {
-        cleanup();
-        resolve(records);
+      if (!isDone(records)) {
+        return;
       }
+
+      cleanup();
+      resolve(records);
     }
 
     function onError(err) {
