@@ -33,7 +33,9 @@ export async function startFanOutProxy({
 
   const server = createServer((clientReq, clientRes) => {
     const chunks = [];
-    clientReq.on('data', (chunk) => chunks.push(chunk));
+    clientReq.on('data', (chunk) => {
+      chunks.push(chunk);
+    });
     clientReq.on('end', () => {
       const body = Buffer.concat(chunks);
       const target = clientReq.headers['x-amz-target'];
@@ -121,7 +123,8 @@ async function streamSubscription({ body, clientRes, codec, debug = () => {}, ki
 
     if (Records.length > 0) {
       debug('got records:', Records.length);
-      clientRes.write(Buffer.from(codec.encode(subscribeEvent(Records))));
+      const event = codec.encode(subscribeEvent(Records));
+      clientRes.write(Buffer.from(event));
     }
     iterator = NextShardIterator;
     await delay(POLL_INTERVAL_MS);

@@ -138,19 +138,10 @@ export default defineConfig([
     name: 'lifion-kinesis/unicorn-rules-pending-adoption',
     rules: {
       'unicorn/consistent-boolean-name': 'off',
-      'unicorn/max-nested-calls': 'off',
       'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
       'unicorn/no-computed-property-existence-check': 'off',
-      'unicorn/no-declarations-before-early-exit': 'off',
       'unicorn/no-error-property-assignment': 'off',
       'unicorn/no-nonstandard-builtin-properties': 'off',
-      'unicorn/no-return-array-push': 'off',
-      'unicorn/no-unnecessary-parameters': 'off',
-      'unicorn/no-unused-builtin-method-return': 'off',
-      'unicorn/no-useless-recursion': 'off',
-      'unicorn/prefer-else-if': 'off',
-      'unicorn/prefer-hoisting-branch-code': 'off',
-      'unicorn/prefer-object-iterable-methods': 'off',
       'unicorn/require-array-sort-compare': 'off'
     }
   },
