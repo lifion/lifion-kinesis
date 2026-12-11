@@ -151,7 +151,6 @@ export default defineConfig([
       'unicorn/no-unnecessary-parameters': 'off',
       'unicorn/no-unused-builtin-method-return': 'off',
       'unicorn/no-useless-recursion': 'off',
-      'unicorn/prefer-await': 'off',
       'unicorn/prefer-else-if': 'off',
       'unicorn/prefer-hoisting-branch-code': 'off',
       'unicorn/prefer-object-iterable-methods': 'off',
@@ -180,11 +179,6 @@ export default defineConfig([
   {
     files: ['lib/project-name.js', 'lib/project-name.test.js'],
     rules: { 'security/detect-non-literal-fs-filename': 'off' }
-  },
-
-  {
-    files: ['lib/records.js'],
-    rules: { 'promise/catch-or-return': 'off' }
   },
 
   {
