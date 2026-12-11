@@ -1,6 +1,7 @@
 import { vi } from 'vitest';
 
-function createResponseMock(data = {}) {
+function createResponseMock() {
+  const data = {};
   return vi.fn(() => Promise.resolve(data));
 }
 
