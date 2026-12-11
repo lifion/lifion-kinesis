@@ -69,7 +69,7 @@
     "short-uuid": "^6.0.3"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.4",
+    "@eslint/js": "^10.0.1",
     "@eslint/json": "^2.0.0",
     "@smithy/eventstream-codec": "^4.3.6",
     "@smithy/node-http-handler": "^4.7.6",
@@ -78,10 +78,10 @@
     "@vitest/eslint-plugin": "^1.6.19",
     "auto-changelog": "^2.4.0",
     "chance": "^1.1.8",
-    "eslint": "^9.39.4",
+    "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-array-func": "^5.1.1",
-    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-import-x": "^4.20.0",
     "eslint-plugin-jsdoc": "^65.7.1",
     "eslint-plugin-no-secrets": "^2.3.3",
     "eslint-plugin-prettier": "^5.5.6",
