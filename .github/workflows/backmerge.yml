@@ -3,20 +3,48 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 jobs:
-  open-back-merge:
-    name: Open back-merge PR
+  back-merge:
+    name: Back-merge main into develop
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: write
     steps:
-      - name: Clone repository
-        uses: actions/checkout@v6
-      - name: Open back-merge PR
+      - name: Mint App token (if configured)
+        id: app-token
+        if: ${{ vars.BACKMERGE_APP_ID != '' }}
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.BACKMERGE_APP_ID }}
+          private-key: ${{ secrets.BACKMERGE_APP_KEY }}
+      - name: Back-merge main into develop
         env:
-          GH_TOKEN: ${{ github.token }}
+          APP_ID: ${{ vars.BACKMERGE_APP_ID }}
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          FALLBACK_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
+          set -euo pipefail
+
+          if [ -n "${APP_TOKEN:-}" ]; then
+            echo "App token present; attempting a direct server-side merge."
+            if GH_TOKEN="$APP_TOKEN" gh api -X POST "repos/$REPO/merges" \
+                 -f base=develop -f head=main > /tmp/merge.json 2> /tmp/merge.err; then
+              echo "Back-merged main into develop (or develop was already up to date)."
+              exit 0
+            fi
+            echo "Direct merge was rejected; falling back to a pull request."
+            cat /tmp/merge.err || true
+          elif [ -n "${APP_ID:-}" ]; then
+            echo "::warning::BACKMERGE_APP_ID is set but no App token was minted. Check the BACKMERGE_APP_KEY secret and the App installation. Falling back to a pull request."
+          else
+            echo "No back-merge App configured; opening a pull request."
+          fi
+
+          export GH_TOKEN="$FALLBACK_TOKEN"
           if [ -n "$(gh pr list --base develop --head main --state open --json number --jq '.[0].number // empty')" ]; then
             echo "A back-merge PR is already open."
             exit 0
