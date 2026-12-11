@@ -2,7 +2,7 @@ import json from '@eslint/json';
 import vitest from '@vitest/eslint-plugin';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import arrayFunc from 'eslint-plugin-array-func';
-import importPlugin from 'eslint-plugin-import';
+import importX from 'eslint-plugin-import-x';
 import jsdoc from 'eslint-plugin-jsdoc';
 import noSecrets from 'eslint-plugin-no-secrets';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
@@ -29,14 +29,14 @@ export default defineConfig([
     files: ['**/*.js'],
     languageOptions: { ecmaVersion: 2025 },
     plugins: {
-      import: importPlugin,
+      'import-x': importX,
       'no-secrets': noSecrets,
       'sort-destructure-keys': sortDestructureKeys,
       'sort-keys-fix': sortKeysFix
     },
     rules: {
-      'import/extensions': 'off',
-      'import/no-extraneous-dependencies': [
+      'import-x/extensions': 'off',
+      'import-x/no-extraneous-dependencies': [
         'error',
         {
           devDependencies: [
@@ -49,8 +49,8 @@ export default defineConfig([
           optionalDependencies: false
         }
       ],
-      'import/no-unresolved': 'off',
-      'import/order': [
+      'import-x/no-unresolved': 'off',
+      'import-x/order': [
         'error',
         {
           groups: [
