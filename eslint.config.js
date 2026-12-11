@@ -100,29 +100,28 @@ export default defineConfig([
       'unicorn/catch-error-name': ['error', { name: 'err' }],
       'unicorn/filename-case': [
         'error',
-        { case: 'kebabCase', ignore: ['^README\\.md$', '^\\d+_\\d+\\.json$'] }
+        { case: 'kebabCase', ignore: ['^README\\.md$', '^\\d+_\\d+\\.json$', '^__mocks__$'] }
       ],
+      'unicorn/name-replacements': 'off',
       'unicorn/no-anonymous-default-export': 'off',
       'unicorn/no-array-callback-reference': 'off',
-      'unicorn/no-array-for-each': 'off',
       'unicorn/no-array-reduce': 'off',
       'unicorn/no-array-sort': 'off',
       'unicorn/no-await-expression-member': 'off',
+      'unicorn/no-for-each': 'off',
       'unicorn/no-for-loop': 'off',
       'unicorn/no-negated-condition': 'off',
       'unicorn/no-null': 'off',
       'unicorn/no-useless-undefined': 'off',
       'unicorn/numeric-separators-style': 'off',
       'unicorn/prefer-at': 'off',
-      'unicorn/prefer-flat-map': 'off',
       'unicorn/prefer-logical-operator-over-ternary': 'off',
       'unicorn/prefer-math-min-max': 'off',
       'unicorn/prefer-module': 'off',
       'unicorn/prefer-object-from-entries': 'off',
       'unicorn/prefer-spread': 'off',
       'unicorn/prefer-string-raw': 'off',
-      'unicorn/prefer-string-replace-all': 'off',
-      'unicorn/prevent-abbreviations': 'off'
+      'unicorn/prefer-string-replace-all': 'off'
     },
     settings: {
       jsdoc: {
@@ -130,6 +129,44 @@ export default defineConfig([
         preferredTypes: { object: 'Object', 'object.<>': 'Object' },
         tagNamePreference: { return: 'returns' }
       }
+    }
+  },
+
+  {
+    files: ['**/*.js'],
+    name: 'lifion-kinesis/unicorn-rules-pending-adoption',
+    rules: {
+      'unicorn/consistent-boolean-name': 'off',
+      'unicorn/consistent-class-member-order': 'off',
+      'unicorn/default-export-style': 'off',
+      'unicorn/max-nested-calls': 'off',
+      'unicorn/no-asterisk-prefix-in-documentation-comments': 'off',
+      'unicorn/no-computed-property-existence-check': 'off',
+      'unicorn/no-declarations-before-early-exit': 'off',
+      'unicorn/no-error-property-assignment': 'off',
+      'unicorn/no-negated-array-predicate': 'off',
+      'unicorn/no-nonstandard-builtin-properties': 'off',
+      'unicorn/no-return-array-push': 'off',
+      'unicorn/no-subtraction-comparison': 'off',
+      'unicorn/no-this-outside-of-class': 'off',
+      'unicorn/no-top-level-assignment-in-function': 'off',
+      'unicorn/no-unnecessary-parameters': 'off',
+      'unicorn/no-unused-builtin-method-return': 'off',
+      'unicorn/no-useless-else': 'off',
+      'unicorn/no-useless-recursion': 'off',
+      'unicorn/prefer-await': 'off',
+      'unicorn/prefer-default-parameters': 'off',
+      'unicorn/prefer-early-return': 'off',
+      'unicorn/prefer-else-if': 'off',
+      'unicorn/prefer-hoisting-branch-code': 'off',
+      'unicorn/prefer-object-iterable-methods': 'off',
+      'unicorn/prefer-private-class-fields': 'off',
+      'unicorn/prefer-simple-condition-first': 'off',
+      'unicorn/prefer-single-object-destructuring': 'off',
+      'unicorn/prefer-split-limit': 'off',
+      'unicorn/prefer-ternary': 'off',
+      'unicorn/require-array-sort-compare': 'off',
+      'unicorn/single-line-block-comment-style': 'off'
     }
   },
 
