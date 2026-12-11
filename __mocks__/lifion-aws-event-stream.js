@@ -1,13 +1,14 @@
 import { Transform } from 'node:stream';
 
 function Parser() {
-  return new Transform({
+  const parser = new Transform({
     objectMode: true,
     transform(chunk, encoding, callback) {
-      this.push(chunk);
+      parser.push(chunk);
       callback();
     }
   });
+  return parser;
 }
 
 export { Parser };

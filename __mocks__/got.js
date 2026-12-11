@@ -1,38 +1,38 @@
 import { Transform } from 'node:stream';
 import { vi } from 'vitest';
 
-let hooks;
-let response;
+const state = {};
 
 const abort = vi.fn();
 
 const stream = vi.fn(() => {
-  response = new Transform({ objectMode: true });
+  state.response = new Transform({ objectMode: true });
   setImmediate(() => {
     const request = { abort };
-    response.emit('request', request);
+    state.response.emit('request', request);
   });
-  return response;
+  return state.response;
 });
 
 const extend = vi.fn((...args) => {
-  [{ hooks }] = args;
+  const [{ hooks }] = args;
+  state.hooks = hooks;
   return { stream };
 });
 
 function getMocks() {
-  return { abort, extend, response, stream };
+  return { abort, extend, response: state.response, stream };
 }
 
 function mockClear() {
-  hooks = {};
+  state.hooks = {};
   abort.mockClear();
   extend.mockClear();
   stream.mockClear();
 }
 
 function getHooks() {
-  return hooks;
+  return state.hooks;
 }
 
 export default { extend, getHooks, getMocks, mockClear };

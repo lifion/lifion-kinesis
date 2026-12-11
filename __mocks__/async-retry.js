@@ -1,4 +1,4 @@
-async function asyncRetry(func, opts) {
+export default async function asyncRetry(func, opts) {
   let data;
   let error;
   let stopRetries;
@@ -23,5 +23,3 @@ async function asyncRetry(func, opts) {
 
   return data;
 }
-
-export default asyncRetry;
